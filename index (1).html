@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Sinh Nhật Ngọc Ánh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
+<style>
+/* Layout: gift-box intro overlay, then a hero with number-19 cake flanked by two talking chibis, flip cards, a garden of effort, 19 lucky stars, "open when" letters and a typed handwritten letter. */
+:root {
+  --bg: #fff4f6;
+  --surface: #ffffff;
+  --glass: rgba(255, 255, 255, 0.66);
+  --ink: #3a1230;
+  --muted: #7a5670;
+  --rose: #d93a77;
+  --rose-soft: #ffd9e5;
+  --lilac-soft: #eadffb;
+  --gold: #d9a441;
+  --line: #f2cbd8;
+  --on-rose: #ffffff;
+  --leaf: #4fb28a;
+  --pot: #b9a2f0;
+  --soil: #6b4a52;
+  --paper-line: rgba(217, 58, 119, 0.14);
+  --cake-a: #ffc2d6;
+  --cake-b: #f7a3c0;
+  --frost: #fffafb;
+  --flame-in: #fff3c4;
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-script: "Dancing Script", "Segoe Script", cursive;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b0a18; --surface: #2a1226; --glass: rgba(42, 18, 38, 0.72); --ink: #fbe8ef; --muted: #cba3b8;
+    --rose: #ff6fa0; --rose-soft: #4a1d3e; --lilac-soft: #2e2050; --gold: #f0be5e; --line: #4a2442; --on-rose: #2a0a1c;
+    --leaf: #6fd1a6; --pot: #7a63b5; --soil: #4a3038; --paper-line: rgba(255, 111, 160, 0.16);
+    --cake-a: #e88aae; --cake-b: #c96a92; --frost: #ffe9f1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b0a18; --surface: #2a1226; --glass: rgba(42, 18, 38, 0.72); --ink: #fbe8ef; --muted: #cba3b8;
+  --rose: #ff6fa0; --rose-soft: #4a1d3e; --lilac-soft: #2e2050; --gold: #f0be5e; --line: #4a2442; --on-rose: #2a0a1c;
+  --leaf: #6fd1a6; --pot: #7a63b5; --soil: #4a3038; --paper-line: rgba(255, 111, 160, 0.16);
+  --cake-a: #e88aae; --cake-b: #c96a92; --frost: #ffe9f1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+body.locked { overflow: hidden; }
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+.sk { fill: #ffe3d3; }
+.hr { fill: var(--hair, #f48fb1); }
+.ot { fill: var(--outfit, #b39ddb); }
+.ac { fill: var(--acc, #ffd54f); }
+.pt { fill: var(--petal, #ff9fbf); }
+.ir { fill: var(--iris, #e66a9a); }
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+}
+.btn {
+  font-weight: 600; font-size: 0.98rem; border-radius: 999px; padding: 0.8rem 1.5rem;
+  border: 2px solid var(--rose); cursor: pointer; text-decoration: none; display: inline-block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn.primary { background: var(--rose); color: var(--on-rose); }
+.btn.ghost { background: transparent; color: var(--rose); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px var(--rose); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+
+/* ---------- Intro overlay ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 50; overflow: auto;
+  display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(50% 50% at 90% 8%, var(--rose-soft), transparent 70%),
+    radial-gradient(50% 50% at 8% 95%, var(--lilac-soft), transparent 70%),
+    var(--bg);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.intro.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.intro-card { position: relative; width: min(100%, 440px); border-radius: 30px; padding: 2rem 1.5rem 1.8rem; text-align: center; margin-block: auto; }
+.intro-card .pill { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--rose-soft); color: var(--rose); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; }
+.intro-card h1 { font-family: var(--font-script); font-weight: 700; font-size: clamp(2rem, 8vw, 2.7rem); line-height: 1.2; margin-top: 0.8rem; }
+.intro-card h1 span { color: var(--rose); }
+.intro-card .sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
+.intro-stage { position: relative; width: 210px; margin: 0.6rem auto 0; }
+.intro-chibi { display: block; width: 104px; margin: 0 auto -26px; position: relative; z-index: 2; overflow: visible; animation: bob 3.2s ease-in-out infinite; pointer-events: none; }
+.igift { background: none; border: 0; padding: 0; cursor: pointer; display: block; width: 100%; }
+.gift { width: 100%; height: auto; overflow: visible; display: block; animation: bob 3.6s ease-in-out infinite; }
+.gift .box { fill: var(--rose); }
+.gift .box-d { fill: var(--cake-b); }
+.gift .rib { fill: var(--gold); }
+.gift .tagp { fill: var(--surface); }
+.gift .lid { fill: var(--rose); transform-box: fill-box; transform-origin: 0% 100%; transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.gift .clv { opacity: 0; transform: translateY(40px) scale(0.4); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1s cubic-bezier(0.3, 1.4, 0.5, 1) 0.25s, opacity 0.5s ease 0.25s; }
+.gift.open { animation: none; }
+.gift.open .lid { transform: translate(18px, -50px) rotate(-18deg); }
+.gift.open .clv { opacity: 1; transform: translateY(-26px) scale(1); }
+.intro-cap { min-height: 3.2em; margin-top: 0.4rem; font-family: var(--font-display); font-style: italic; color: var(--ink); font-size: 1.02rem; }
+.intro-card .btn { margin-top: 0.8rem; }
+.intro-card .tiny { color: var(--muted); font-size: 0.78rem; margin-top: 0.8rem; }
+.fl-corner { position: absolute; pointer-events: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 2rem;
+  background:
+    radial-gradient(55% 60% at 85% 20%, var(--rose-soft), transparent 70%),
+    radial-gradient(45% 55% at 5% 95%, var(--lilac-soft), transparent 70%),
+    var(--bg);
+}
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+.hero .wrap > * { min-width: 0; }
+.pill2 { display: inline-block; margin-top: 0.9rem; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--rose-soft); color: var(--rose); font-weight: 600; font-size: 0.88rem; }
+.hero h1 { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.08; margin-top: 0.8rem; }
+.hero .who { display: block; font-family: var(--font-script); font-weight: 700; font-style: normal; color: var(--rose); font-size: clamp(3rem, 10vw, 6rem); line-height: 1.05; margin-top: 0.05em; }
+.hero .lead { max-width: 30rem; margin-top: 1.2rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+.note { min-height: 3.6em; margin-top: 1.2rem; font-family: var(--font-display); font-style: italic; font-size: 1.12rem; max-width: 30rem; }
+
+.cake-stage { position: relative; width: 100%; max-width: 470px; margin-inline: auto; }
+.cake { display: block; width: 68%; height: auto; margin-inline: auto; overflow: visible; }
+.char {
+  position: absolute; bottom: 3%; width: 27%; background: none; border: 0; padding: 0; cursor: pointer;
+  animation: bob 3.2s ease-in-out infinite; z-index: 2;
+}
+.char svg { display: block; width: 100%; height: auto; overflow: visible; }
+.char.left { left: -2%; }
+.char.right { right: -2%; animation-delay: -1.6s; }
+.bubble {
+  position: absolute; bottom: calc(100% + 2px); width: max-content; max-width: 170px;
+  background: var(--surface); color: var(--rose); border: 1px solid var(--line); border-radius: 14px;
+  padding: 0.5rem 0.7rem; font-size: 0.78rem; font-weight: 600; line-height: 1.4; text-align: left;
+  box-shadow: 0 10px 24px -14px var(--rose); opacity: 0; transform: translateY(6px) scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; z-index: 3;
+}
+.char.left .bubble { left: 0; }
+.char.right .bubble { right: 0; }
+.char:hover .bubble, .char:focus-visible .bubble, .char.active .bubble { opacity: 1; transform: none; }
+
+.cake .plate { fill: var(--line); }
+.cake .tier-a { fill: var(--cake-a); }
+.cake .tier-b { fill: var(--cake-b); }
+.cake .frost { fill: var(--frost); }
+.cake .dot { fill: var(--gold); }
+.cake .cand { fill: var(--frost); stroke: var(--rose); stroke-width: 2; }
+.cake .digit { fill: var(--rose); font-family: var(--font-body); font-weight: 700; font-size: 34px; }
+.cake .flame { fill: var(--gold); transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.2s ease-in-out infinite alternate; transition: opacity 0.4s ease; }
+.cake .flame.f2 { animation-delay: -0.5s; }
+.cake .flame-in { fill: var(--flame-in); }
+.cake .glow { fill: var(--gold); opacity: 0.22; transition: opacity 0.4s ease; }
+.cake .smoke { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.cake.out .flame, .cake.out .glow { opacity: 0; animation: none; }
+.cake.out .smoke { animation: rise 2s ease-out forwards; }
+.cake.out .smoke.s2 { animation-delay: 0.15s; }
+@keyframes flick { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(0.92, 1.1) rotate(3deg); } }
+@keyframes rise { 0% { opacity: 0.7; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-34px); } }
+
+.garland { display: flex; align-items: center; gap: 4px; padding-block: 1rem 0; overflow: hidden; }
+.garland svg { flex: 1 1 0; min-width: 0; max-width: 46px; aspect-ratio: 1; height: auto; }
+
+/* ---------- Sections ---------- */
+section { padding-block: 4.2rem; }
+.head { max-width: 38rem; margin-bottom: 2.2rem; }
+.head h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(1.8rem, 4.4vw, 2.7rem); line-height: 1.18; margin-top: 0.5rem; }
+.head p { margin-top: 0.8rem; color: var(--muted); }
+
+/* Flip cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.2rem; }
+.flip { display: block; width: 100%; perspective: 1200px; height: 318px; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; }
+.flip-in { display: block; position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1); transform-style: preserve-3d; }
+.flip.flipped .flip-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 24px; padding: 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
+.face.front { background: var(--surface); border: 2px solid var(--line); }
+.face.back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--surface), var(--rose-soft)); border: 2px solid var(--line); }
+.face .ico { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--rose-soft); }
+.face .ico svg { width: 34px; height: 34px; }
+.face h3 { font-family: var(--font-script); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
+.face .hint { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.face.back h3 { color: var(--rose); font-size: 1.4rem; }
+.face.back p { font-size: 0.92rem; line-height: 1.6; color: var(--ink); }
+
+/* Garden */
+.garden-band { background: linear-gradient(180deg, var(--bg), var(--lilac-soft) 40%, var(--bg)); }
+.plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 1rem; }
+.plot { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1rem 0.8rem 1.1rem; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; transition: transform 0.2s ease; }
+.plot:hover { transform: translateY(-3px); }
+.plot svg { width: 100%; max-width: 120px; height: auto; overflow: visible; }
+.plot .t { font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+.plot .h { font-size: 0.74rem; color: var(--muted); }
+.plot .rw { display: none; font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--rose); line-height: 1.45; }
+.plot[data-stage="3"] .rw { display: block; }
+.plot[data-stage="3"] .h { display: none; }
+.pot { fill: var(--pot); }
+.soil { fill: var(--soil); }
+.seed { fill: #c79a6b; transition: opacity 0.3s ease; }
+.plot:not([data-stage="0"]) .seed { opacity: 0; }
+.g1, .g2, .g3 { opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.4s ease; }
+.plot[data-stage="1"] .g1, .plot[data-stage="2"] .g2, .plot[data-stage="3"] .g2, .plot[data-stage="3"] .g3 { opacity: 1; transform: scale(1); }
+.stem { stroke: var(--leaf); stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.lf { fill: var(--leaf); }
+.drop { fill: #7ec8f0; opacity: 0; }
+.plot.wet .drop { animation: fall 0.8s ease-in forwards; }
+.plot.wet .drop:nth-child(2) { animation-delay: 0.1s; }
+.plot.wet .drop:nth-child(3) { animation-delay: 0.2s; }
+@keyframes fall { 0% { opacity: 0.9; transform: translateY(0); } 100% { opacity: 0; transform: translateY(70px); } }
+.progress { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; color: var(--muted); font-size: 0.92rem; }
+.progress strong { color: var(--rose); }
+.final { margin-top: 1rem; padding: 1.2rem 1.4rem; border-radius: 20px; background: var(--rose-soft); font-family: var(--font-display); font-style: italic; font-size: 1.1rem; display: none; }
+.final.on { display: block; }
+
+/* Stars */
+.star-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: start; }
+.star-wrap > * { min-width: 0; }
+.stars { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 0.5rem; }
+.star { background: none; border: 0; padding: 0; cursor: pointer; aspect-ratio: 1; transition: transform 0.2s ease; }
+.star:hover { transform: scale(1.12) rotate(6deg); }
+.star svg { width: 100%; height: 100%; overflow: visible; }
+.star .sh { fill: var(--lilac-soft); stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; transition: fill 0.3s ease; }
+.star .nm { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--ink); text-anchor: middle; }
+.star.opened .sh { fill: var(--gold); }
+.star.sel .sh { stroke: var(--rose); stroke-width: 3.5; }
+.star.special .sh { fill: var(--rose); stroke: var(--gold); }
+.star.special .nm { fill: var(--on-rose); }
+.star[hidden] { display: none; }
+.star-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 1.8rem; position: sticky; top: calc(1rem + env(safe-area-inset-top, 0px)); }
+.star-panel .no { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.star-panel .wish-t { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.45; margin-top: 0.7rem; min-height: 8em; }
+.star-panel .count { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; }
+.star-panel .count strong { color: var(--rose); }
+
+/* Open-when letters */
+.env-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.1rem; }
+.env { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 0; text-align: left; cursor: pointer; overflow: hidden; width: 100%; display: block; }
+.env-top { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.3rem; }
+.env-top svg { width: 40px; height: 40px; flex: none; }
+.env-top b { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.15rem; line-height: 1.3; }
+.env-top small { display: block; color: var(--muted); font-size: 0.78rem; }
+.env-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s ease; }
+.env-body > div { overflow: hidden; }
+.env-body p { padding: 0 1.3rem 1.3rem; color: var(--muted); font-size: 0.97rem; }
+.env[aria-expanded="true"] .env-body { grid-template-rows: 1fr; }
+.env[aria-expanded="true"] { background: linear-gradient(160deg, var(--surface), var(--rose-soft)); }
+.flap { transform-box: fill-box; transform-origin: 50% 0%; transition: transform 0.5s ease; }
+.env[aria-expanded="true"] .flap { transform: scaleY(-1); }
+
+/* Letter */
+#thu .wrap { padding-top: 5rem; }
+.paper { position: relative; max-width: 740px; margin-inline: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px 28px 6px 28px; padding: clamp(1.6rem, 5vw, 3rem); box-shadow: 0 30px 50px -40px var(--rose); }
+.paper .dear { font-family: var(--font-script); font-weight: 700; color: var(--rose); font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.2; margin-top: 0.6rem; }
+.lbox { position: relative; margin-top: 1rem; font-size: 1.02rem; line-height: 2.1rem; white-space: pre-line; background-image: linear-gradient(var(--paper-line) 1px, transparent 1px); background-size: 100% 2.1rem; background-position: 0 2rem; }
+.lbox .ghost { visibility: hidden; display: block; }
+.lbox .typed { position: absolute; inset: 0; display: block; }
+.deco { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 0.7rem 1rem; margin-top: 1.4rem; }
+.dc { width: 34px; height: 34px; overflow: visible; animation: bob 3.4s ease-in-out infinite; }
+.dc.big { width: 58px; height: 72px; }
+.dc:nth-child(2n) { animation-delay: -1s; }
+.dc:nth-child(3n) { animation-delay: -2s; }
+.paper-foot { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+.sign { font-family: var(--font-script); font-weight: 700; font-size: 1.7rem; color: var(--rose); }
+.link-btn { background: var(--rose-soft); color: var(--rose); border: 0; border-radius: 999px; padding: 0.45rem 1rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.paper .peek { position: absolute; right: 6%; bottom: calc(100% - 4px); width: clamp(84px, 16vw, 112px); overflow: visible; animation: bob 4s ease-in-out infinite; pointer-events: none; }
+.paper .fl { position: absolute; width: 44px; height: 44px; }
+.paper .fl.a { left: -10px; top: -12px; }
+.paper .fl.b { right: -10px; bottom: -12px; }
+
+footer { padding-block: 2rem 5.5rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+/* Music */
+.music { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; gap: 0.6rem; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rose); border-radius: 999px; padding: 0.6rem 1.1rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; box-shadow: 0 10px 24px -14px var(--rose); }
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.eq i { width: 3px; height: 4px; background: var(--rose); border-radius: 2px; }
+.music.on .eq i { animation: eq 0.9s ease-in-out infinite alternate; }
+.music.on .eq i:nth-child(2) { animation-delay: -0.3s; }
+.music.on .eq i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq { to { height: 14px; } }
+
+@media (max-width: 820px) {
+  .hero .wrap, .star-wrap { grid-template-columns: 1fr; }
+  .cake-stage { order: -1; max-width: 400px; }
+  section { padding-block: 3rem; }
+  .star-panel { position: static; }
+  .star-panel .wish-t { min-height: 6em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cake .flame, .char, .gift, .intro-chibi, .paper .peek, .dc, .music.on .eq i { animation: none; }
+  .btn, .plot, .star, .flip-in, .g1, .g2, .g3, .gift .lid, .gift .clv, .env-body, .flap { transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- Symbol library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="flower" viewBox="-20 -20 40 40">
+      <g class="pt">
+        <ellipse cx="0" cy="-9.5" rx="6.5" ry="9.5"/><ellipse cx="0" cy="-9.5" rx="6.5" ry="9.5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-9.5" rx="6.5" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-9.5" rx="6.5" ry="9.5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-9.5" rx="6.5" ry="9.5" transform="rotate(288)"/>
+      </g>
+      <circle r="5" fill="#f4c04e"/><circle r="2" fill="#fff3c4"/>
+    </symbol>
+    <symbol id="leaf" viewBox="-20 -20 40 40"><ellipse cx="0" cy="0" rx="14" ry="6" fill="#7fc8a0" transform="rotate(-30)"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21s-7-4.5-9.3-9A5.2 5.2 0 0112 6a5.2 5.2 0 019.3 6c-2.3 4.5-9.3 9-9.3 9z" fill="#ff6fa0"/>
+      <ellipse cx="8" cy="10" rx="2" ry="1.3" fill="#fff" opacity="0.7" transform="rotate(-30 8 10)"/>
+    </symbol>
+    <symbol id="clover" viewBox="-20 -20 40 40">
+      <g fill="#5fbf8f">
+        <path d="M0 0C-9-4-9-14-3-14C-1-14 0-12 0-10C0-12 1-14 3-14C9-14 9-4 0 0Z"/>
+        <path d="M0 0C-9-4-9-14-3-14C-1-14 0-12 0-10C0-12 1-14 3-14C9-14 9-4 0 0Z" transform="rotate(90)" fill="#7fd1a6"/>
+        <path d="M0 0C-9-4-9-14-3-14C-1-14 0-12 0-10C0-12 1-14 3-14C9-14 9-4 0 0Z" transform="rotate(180)"/>
+        <path d="M0 0C-9-4-9-14-3-14C-1-14 0-12 0-10C0-12 1-14 3-14C9-14 9-4 0 0Z" transform="rotate(270)" fill="#7fd1a6"/>
+      </g>
+      <path d="M0 0Q3 10 9 17" stroke="#3f9a73" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bouquet" viewBox="0 0 60 60">
+      <path d="M30 59 L10 30 L50 30 Z" fill="#ffd36b"/><path d="M30 59 L21 30 L39 30 Z" fill="#ffb84d"/>
+      <use href="#flower" x="2" y="8" width="26" height="26" style="--petal:#ff8fb3"/>
+      <use href="#flower" x="32" y="8" width="26" height="26" style="--petal:#c9b6f5"/>
+      <use href="#flower" x="16" y="0" width="28" height="28" style="--petal:#ffb3cb"/>
+    </symbol>
+    <g id="cb-tails">
+      <path class="hr" d="M24 50 C0 62 2 112 20 122 C32 102 28 72 32 56 Z"/>
+      <path class="hr" d="M96 50 C120 62 118 112 100 122 C88 102 92 72 88 56 Z"/>
+      <circle class="hr" cx="60" cy="56" r="42"/>
+    </g>
+    <g id="cb-buns">
+      <circle class="hr" cx="24" cy="26" r="15"/><circle class="hr" cx="96" cy="26" r="15"/>
+      <circle class="hr" cx="60" cy="56" r="42"/>
+      <path class="hr" d="M30 96 C24 112 30 124 40 126 C38 114 38 104 40 96 Z"/>
+      <path class="hr" d="M90 96 C96 112 90 124 80 126 C82 114 82 104 80 96 Z"/>
+    </g>
+    <g id="cb">
+      <rect class="sk" x="45" y="128" width="11" height="17" rx="5.5"/><rect class="sk" x="64" y="128" width="11" height="17" rx="5.5"/>
+      <ellipse class="ac" cx="50.5" cy="145" rx="9.5" ry="4.8"/><ellipse class="ac" cx="69.5" cy="145" rx="9.5" ry="4.8"/>
+      <ellipse class="sk" cx="33" cy="114" rx="6" ry="9" transform="rotate(22 33 114)"/>
+      <ellipse class="sk" cx="87" cy="114" rx="6" ry="9" transform="rotate(-22 87 114)"/>
+      <path class="ot" d="M40 102 Q60 94 80 102 L90 134 Q60 144 30 134 Z"/>
+      <path class="ac" d="M60 99 L50 108 Q60 112 70 108 Z"/>
+      <circle class="sk" cx="60" cy="62" r="38"/>
+      <path class="hr" d="M21 64 C18 24 102 22 99 64 C95 49 87 42 77 46 C70 35 52 35 45 46 C35 42 25 49 21 64 Z"/>
+      <path class="hr" d="M21 64 C19 78 23 90 30 94 C30 80 30 72 30 64 Z"/>
+      <path class="hr" d="M99 64 C101 78 97 90 90 94 C90 80 90 72 90 64 Z"/>
+      <ellipse cx="46" cy="70" rx="7.5" ry="10" fill="#3a1d4a"/><ellipse cx="74" cy="70" rx="7.5" ry="10" fill="#3a1d4a"/>
+      <ellipse class="ir" cx="46" cy="73" rx="5.6" ry="6.5" opacity="0.85"/><ellipse class="ir" cx="74" cy="73" rx="5.6" ry="6.5" opacity="0.85"/>
+      <circle cx="48.5" cy="66" r="3.2" fill="#fff"/><circle cx="43.5" cy="75" r="1.6" fill="#fff"/>
+      <circle cx="76.5" cy="66" r="3.2" fill="#fff"/><circle cx="71.5" cy="75" r="1.6" fill="#fff"/>
+      <path d="M37 63 Q44 57 52 60 M68 60 Q76 57 83 63" stroke="#3a1d4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="33" cy="84" rx="7" ry="4" fill="#ff8fa8" opacity="0.55"/><ellipse cx="87" cy="84" rx="7" ry="4" fill="#ff8fa8" opacity="0.55"/>
+      <path d="M54 85 Q60 95 66 85 Z" fill="#d4506f"/><path d="M57 90 Q60 93 63 90 Q60 89 57 90 Z" fill="#ff9aae"/>
+      <use href="#flower" x="74" y="18" width="28" height="28"/>
+    </g>
+    <symbol id="chibiA" viewBox="0 0 120 150"><use href="#cb-tails"/><use href="#cb"/></symbol>
+    <symbol id="chibiB" viewBox="0 0 120 150"><use href="#cb-buns"/><use href="#cb"/></symbol>
+    <symbol id="bunny" viewBox="0 0 120 150">
+      <g fill="#fff" stroke="#ffc7d9" stroke-width="2.2">
+        <ellipse cx="44" cy="32" rx="10" ry="28" transform="rotate(-10 44 32)"/>
+        <ellipse cx="76" cy="32" rx="10" ry="28" transform="rotate(10 76 32)"/>
+        <ellipse cx="60" cy="112" rx="28" ry="30"/>
+        <ellipse cx="45" cy="141" rx="11" ry="6"/><ellipse cx="75" cy="141" rx="11" ry="6"/>
+        <ellipse cx="60" cy="72" rx="34" ry="30"/>
+      </g>
+      <ellipse cx="44" cy="32" rx="5" ry="19" fill="#ffb3cb" transform="rotate(-10 44 32)"/>
+      <ellipse cx="76" cy="32" rx="5" ry="19" fill="#ffb3cb" transform="rotate(10 76 32)"/>
+      <ellipse cx="38" cy="84" rx="7" ry="4" fill="#ff9aa2" opacity="0.6"/><ellipse cx="82" cy="84" rx="7" ry="4" fill="#ff9aa2" opacity="0.6"/>
+      <circle cx="47" cy="70" r="5.2" fill="#3a1d4a"/><circle cx="73" cy="70" r="5.2" fill="#3a1d4a"/>
+      <circle cx="48.8" cy="68" r="1.9" fill="#fff"/><circle cx="74.8" cy="68" r="1.9" fill="#fff"/>
+      <polygon points="60,78 56.5,82 63.5,82" fill="#ff8fa3"/>
+      <path d="M53 86 Q60 93 67 86" stroke="#d4506f" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <use href="#clover" x="40" y="96" width="40" height="40"/>
+      <path d="M96 62l2.6 6 6.4.6-4.9 4.2 1.5 6.3-5.6-3.4-5.6 3.4 1.5-6.3-4.9-4.2 6.4-.6z" fill="#f4c04e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ============ Intro: open the gift ============ -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <svg class="fl-corner" style="left:-6px;top:max(0px,env(safe-area-inset-top,0px));width:120px;height:120px" viewBox="0 0 120 120" aria-hidden="true">
+    <use href="#flower" x="8" y="8" width="64" height="64" style="--petal:#ffb3cb"/>
+    <use href="#flower" x="62" y="4" width="34" height="34" style="--petal:#c9b6f5"/>
+  </svg>
+  <svg class="fl-corner" style="right:-6px;bottom:max(0px,env(safe-area-inset-bottom,0px));width:120px;height:120px" viewBox="0 0 120 120" aria-hidden="true">
+    <use href="#flower" x="48" y="48" width="64" height="64" style="--petal:#c9b6f5"/>
+    <use href="#flower" x="22" y="74" width="34" height="34" style="--petal:#ffb3cb"/>
+  </svg>
+  <div class="intro-card glass">
+    <h1 id="introTitle">Gửi đến <span>Ngọc Ánh</span></h1>
+    <p class="sub">Chúc mừng cô gái 2007 xinh đẹp. Có một hộp quà đầy may mắn đang chờ bạn mở ra.</p>
+    <div class="intro-stage">
+      <svg class="intro-chibi" viewBox="0 0 120 150" style="--hair:#f48fb1;--outfit:#b39ddb;--acc:#ffd54f;--iris:#e66a9a;--petal:#fff0f5" aria-hidden="true">
+        <use href="#chibiA" width="120" height="150"/>
+      </svg>
+      <button class="igift" id="igift" type="button" aria-label="Mở hộp quà của Ngọc Ánh">
+        <svg class="gift" id="giftSvg" viewBox="0 0 200 190" aria-hidden="true">
+          <g class="clv"><use href="#clover" x="68" y="14" width="64" height="64"/></g>
+          <rect class="box" x="30" y="86" width="140" height="94" rx="8"/>
+          <rect class="rib" x="92" y="86" width="16" height="94"/>
+          <rect class="tagp" x="116" y="128" width="40" height="22" rx="11"/>
+          <text x="136" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#d93a77" font-family="Be Vietnam Pro, sans-serif">2007</text>
+          <g class="lid">
+            <rect x="20" y="58" width="160" height="34" rx="8"/>
+            <rect class="rib" x="92" y="58" width="16" height="34"/>
+            <path class="rib" d="M100 58c-26-30-48-8-30 0zM100 58c26-30 48-8 30 0z"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <p class="intro-cap" id="introCap" aria-live="polite">Chạm vào hộp quà nhé.</p>
+    <button class="btn primary" id="openBtn" type="button">Mở quà của Ngọc Ánh</button>
+    <p class="tiny">Bật âm thanh để nghe nhạc hộp nhạc sinh nhật.</p>
+  </div>
+</div>
+
+<button class="music" id="music" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLbl">Bật nhạc</span></button>
+
+<!-- ============ Hero ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Happy 19th Birthday</p>
+      <h1>Chúc mừng sinh nhật <span class="who">Ngọc Ánh</span></h1>
+      <p class="lead">Mong rằng may mắn sẽ luôn mỉm cười với bạn mỗi ngày, và mọi cố gắng thầm lặng của bạn đều được đền đáp theo cách ngọt ngào, ý nghĩa nhất.</p>
+      <div class="actions">
+        <button class="btn primary" id="blow" type="button">Nhắm mắt ước và thổi nến 19</button>
+        <a class="btn ghost" href="#loi-chuc">Đọc lời chúc</a>
+      </div>
+      <p class="note" id="note" aria-live="polite"></p>
+    </div>
+
+    <div class="cake-stage">
+      <button class="char left" type="button" data-who="girl" aria-label="Bạn chibi tóc hồng, chạm để nhận lời chúc">
+        <span class="bubble" id="bubbleGirl">Chạm vào tớ để nhận tim may mắn nha!</span>
+        <svg viewBox="0 0 120 150" style="--hair:#f48fb1;--outfit:#b39ddb;--acc:#ffd54f;--iris:#e66a9a;--petal:#fff0f5" aria-hidden="true">
+          <use href="#chibiA" width="120" height="150"/>
+          <use href="#heart" x="46" y="108" width="28" height="28"/>
+        </svg>
+      </button>
+      <svg class="cake" id="cake" viewBox="0 0 320 320" role="img" aria-label="Chiếc bánh sinh nhật với hai cây nến số 1 và 9 đang cháy">
+        <ellipse class="plate" cx="160" cy="292" rx="140" ry="16"/>
+        <use href="#leaf" x="2" y="262" width="40" height="40"/>
+        <use href="#leaf" x="278" y="262" width="40" height="40" style="transform:scaleX(-1);transform-box:fill-box;transform-origin:center"/>
+        <use href="#flower" x="10" y="254" width="34" height="34" style="--petal:#ff9fbf"/>
+        <use href="#flower" x="276" y="254" width="34" height="34" style="--petal:#c9b6f5"/>
+        <rect class="tier-b" x="50" y="188" width="220" height="96" rx="16"/>
+        <rect class="frost" x="44" y="178" width="232" height="28" rx="14"/>
+        <rect class="frost" x="70" y="198" width="16" height="30" rx="8"/><rect class="frost" x="122" y="198" width="16" height="38" rx="8"/>
+        <rect class="frost" x="190" y="198" width="16" height="26" rx="8"/><rect class="frost" x="238" y="198" width="16" height="34" rx="8"/>
+        <circle class="dot" cx="80" cy="262" r="6"/><circle class="dot" cx="120" cy="268" r="6"/><circle class="dot" cx="160" cy="262" r="6"/>
+        <circle class="dot" cx="200" cy="268" r="6"/><circle class="dot" cx="240" cy="262" r="6"/>
+        <rect class="tier-a" x="90" y="118" width="140" height="70" rx="14"/>
+        <rect class="frost" x="84" y="108" width="152" height="24" rx="12"/>
+        <rect class="frost" x="110" y="126" width="14" height="26" rx="7"/><rect class="frost" x="154" y="126" width="14" height="34" rx="7"/>
+        <rect class="frost" x="198" y="126" width="14" height="22" rx="7"/>
+        <use href="#flower" x="94" y="94" width="26" height="26" style="--petal:#ff9fbf"/>
+        <use href="#flower" x="200" y="94" width="26" height="26" style="--petal:#c9b6f5"/>
+
+        <rect class="cand" x="126" y="62" width="30" height="52" rx="9"/>
+        <rect class="cand" x="164" y="62" width="30" height="52" rx="9"/>
+        <text class="digit" x="141" y="98" text-anchor="middle">1</text>
+        <text class="digit" x="179" y="98" text-anchor="middle">9</text>
+
+        <circle class="glow" cx="141" cy="40" r="26"/><circle class="glow" cx="179" cy="40" r="26"/>
+        <g transform="translate(141 60)"><path class="flame f1" d="M0 -30 C 11 -15 10 -2 0 2 C -10 -2 -11 -15 0 -30 Z"/><path class="flame-in" d="M0 -16 C 5 -9 5 -3 0 0 C -5 -3 -5 -9 0 -16 Z"/></g>
+        <g transform="translate(179 60)"><path class="flame f2" d="M0 -30 C 11 -15 10 -2 0 2 C -10 -2 -11 -15 0 -30 Z"/><path class="flame-in" d="M0 -16 C 5 -9 5 -3 0 0 C -5 -3 -5 -9 0 -16 Z"/></g>
+        <path class="smoke s1" d="M141 54 q-6 -10 0 -18 q6 -8 0 -16"/>
+        <path class="smoke s2" d="M179 54 q-6 -10 0 -18 q6 -8 0 -16"/>
+      </svg>
+      <button class="char right" type="button" data-who="bunny" aria-label="Bạn thỏ cầm cỏ bốn lá, chạm để nhận may mắn">
+        <span class="bubble" id="bubbleBunny">Cỏ 4 lá may mắn dành riêng cho Ngọc Ánh!</span>
+        <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#bunny" width="120" height="150"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap"><div class="garland" id="garland1" aria-hidden="true"></div></div>
+</header>
+
+<main>
+  <!-- Flip cards -->
+  <section id="loi-chuc">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Lời chúc</p>
+        <h2>Bốn lời chúc mình gửi riêng cho Ngọc Ánh</h2>
+        <p>Chạm vào từng tấm thiệp để lật mở.</p>
+      </div>
+      <div class="cards">
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-in">
+            <span class="face front">
+              <span class="ico"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#clover" x="-20" y="-20" width="40" height="40"/></svg></span>
+              <h3>May mắn luôn gõ cửa</h3><span class="hint">Chạm để mở thiệp</span>
+            </span>
+            <span class="face back">
+              <h3>May mắn luôn gõ cửa</h3>
+              <p>Chúc Ngọc Ánh đi đến đâu cũng gặp người tốt, làm gì cũng thuận lợi. May mắn sẽ gõ cửa bất ngờ trong từng khoảnh khắc của tuổi 19, từ những điều lớn lao đến một chuyến xe vừa kịp.</p>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-in">
+            <span class="face front">
+              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#e8a317"/></svg></span>
+              <h3>Cố gắng được đền đáp</h3><span class="hint">Chạm để mở thiệp</span>
+            </span>
+            <span class="face back">
+              <h3>Cố gắng được đền đáp</h3>
+              <p>Mọi cố gắng thầm lặng của Ngọc Ánh đang âm thầm nở hoa. Chúc bạn sớm gặt được những trái ngọt xứng đáng, đúng lúc và theo cách ý nghĩa nhất, thậm chí lớn hơn cả điều bạn từng dám mong.</p>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-in">
+            <span class="face front">
+              <span class="ico"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#flower" x="-20" y="-20" width="40" height="40" style="--petal:#ff8fb3"/></svg></span>
+              <h3>Tuổi 19 rực rỡ</h3><span class="hint">Chạm để mở thiệp</span>
+            </span>
+            <span class="face back">
+              <h3>Tuổi 19 rực rỡ</h3>
+              <p>Ngọc là viên ngọc quý, Ánh là ánh sáng. Chúc bạn luôn tự tin với chính mình, giữ mãi nụ cười tươi, đôi mắt long lanh và một trái tim ấm áp. Bạn không cần thay đổi để đẹp hơn, vì bạn đã đủ rạng rỡ.</p>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-in">
+            <span class="face front">
+              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="#9a7be0"/></svg></span>
+              <h3>Bình an và hạnh phúc</h3><span class="hint">Chạm để mở thiệp</span>
+            </span>
+            <span class="face back">
+              <h3>Bình an và hạnh phúc</h3>
+              <p>Mong những ngày sắp tới của bạn nhẹ nhàng, bình yên và ngập tràn yêu thương. Những lúc mệt, hãy nhớ rằng nghỉ ngơi không có nghĩa là bỏ cuộc, và thế giới ngoài kia sẽ dịu dàng với bạn.</p>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garden of effort -->
+  <section class="garden-band" id="vuon">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Vườn hạt mầm</p>
+        <h2>Mỗi cố gắng là một hạt mầm</h2>
+        <p>Chạm vào từng chậu để tưới nước, ba lần là cây nở hoa. Hãy xem điều gì đang chờ những cố gắng của bạn.</p>
+      </div>
+      <div class="plots" id="plots"></div>
+      <div class="progress">
+        <span aria-live="polite">Đã nở <strong id="bloomCount">0</strong> trên 5 chậu</span>
+      </div>
+      <p class="final" id="gardenFinal">Khu vườn của Ngọc Ánh đã nở rộ. Đó cũng là điều sẽ xảy ra với những cố gắng của bạn, chỉ cần thêm một chút thời gian và một chút kiên nhẫn.</p>
+    </div>
+  </section>
+
+  <!-- 19 lucky stars -->
+  <section id="sao">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Mười chín ngôi sao</p>
+        <h2>Một điều may mắn trong mỗi ngôi sao</h2>
+        <p>Theo quan niệm dân gian, tuổi Hợi là tuổi của phúc lộc, nên mình tin may mắn vốn đã nằm sẵn trong bạn. Mình gửi thêm 19 ngôi sao cho 19 năm bạn đã đi qua, mỗi ngôi sao giữ một lời chúc.</p>
+      </div>
+      <div class="star-wrap">
+        <div class="stars" id="stars"></div>
+        <div class="star-panel">
+          <p class="no" id="starNo">Ngôi sao may mắn</p>
+          <p class="wish-t" id="starWish" aria-live="polite">Chạm vào một ngôi sao để nhận điều may mắn của nó.</p>
+          <p class="count">Đã mở <strong id="starCount">0</strong> trên 19 ngôi sao</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open when letters -->
+  <section class="garden-band" id="mo-khi">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Thư mở khi</p>
+        <h2>Bốn lá thư cho những ngày cần đến</h2>
+        <p>Cứ cất chúng đi, rồi mở đúng lúc bạn cần.</p>
+      </div>
+      <div class="env-grid" id="envs"></div>
+    </div>
+  </section>
+
+  <!-- Letter -->
+  <section id="thu">
+    <div class="wrap">
+      <article class="paper">
+        <svg class="peek" viewBox="0 0 120 150" style="--hair:#f48fb1;--outfit:#f7b267;--acc:#9a7be0;--iris:#e66a9a;--petal:#ffc7d9" aria-hidden="true"><use href="#chibiB" width="120" height="150"/></svg>
+        <svg class="fl a" viewBox="0 0 44 44" aria-hidden="true"><use href="#flower" width="44" height="44" style="--petal:#ff9fbf"/></svg>
+        <svg class="fl b" viewBox="0 0 44 44" aria-hidden="true"><use href="#flower" width="44" height="44" style="--petal:#c9b6f5"/></svg>
+        <p class="eyebrow">Bức thư tay</p>
+        <h2 class="dear">Gửi Ngọc Ánh thương mến,</h2>
+        <div class="lbox">
+          <span class="ghost" id="ghost"></span>
+          <span class="typed" id="typed"></span>
+        </div>
+        <div class="deco" aria-hidden="true">
+          <svg class="dc" viewBox="0 0 40 40" style="--petal:#ff9fbf"><use href="#flower" width="40" height="40"/></svg>
+          <svg class="dc" viewBox="0 0 24 24"><use href="#heart" width="24" height="24"/></svg>
+          <svg class="dc big" viewBox="0 0 120 150"><use href="#bunny" width="120" height="150"/></svg>
+          <svg class="dc" viewBox="0 0 48 48"><polygon points="24,3 29.9,17.3 45.3,18.5 33.6,28.6 37.2,43.7 24,35.6 10.8,43.7 14.4,28.6 2.7,18.5 18.1,17.3" fill="#f4c04e" stroke="#e8a317" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="dc" viewBox="-20 -20 40 40"><use href="#clover" x="-20" y="-20" width="40" height="40"/></svg>
+          <svg class="dc big" viewBox="0 0 120 150" style="--hair:#f48fb1;--outfit:#b39ddb;--acc:#ffd54f;--iris:#e66a9a;--petal:#fff0f5"><use href="#chibiA" width="120" height="150"/></svg>
+          <svg class="dc" viewBox="0 0 24 24"><use href="#heart" width="24" height="24"/></svg>
+          <svg class="dc" viewBox="0 0 40 40" style="--petal:#c9b6f5"><use href="#flower" width="40" height="40"/></svg>
+        </div>
+        <div class="paper-foot">
+          <button class="link-btn" id="retype" type="button">Viết lại từng dòng chữ</button>
+          <p class="sign">Thương gửi, người luôn tin ở bạn</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="garland" id="garland2" aria-hidden="true"></div>
+    <p style="margin-top:1rem">Dành tặng Ngọc Ánh, chúc tuổi 19 ngập tràn may mắn và thành công.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Garlands ---------- */
+  var PET = ["#ff9fbf", "#c9b6f5", "#ffc7d9", "#ffb3cb", "#d6c6fa", "#ffd36b"];
+  function garland(id, n) {
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      html += '<svg viewBox="0 0 40 40" aria-hidden="true">' + (i % 2
+        ? '<use href="#leaf" width="40" height="40"/>'
+        : '<use href="#flower" width="40" height="40" style="--petal:' + PET[(i / 2 | 0) % PET.length] + '"/>') + '</svg>';
+    }
+    $(id).innerHTML = html;
+  }
+  garland("garland1", 23); garland("garland2", 23);
+
+  /* ---------- Petals and confetti ---------- */
+  var cv = $("fx"), ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
+  var COLORS = ["#e0447c", "#f0be5e", "#9a7be0", "#ff8fb3", "#4fc3ad"];
+  var parts = [], petals = [], running = false;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize(); window.addEventListener("resize", resize);
+  function newPetal(top) {
+    return { x: Math.random() * W, y: top ? -20 : Math.random() * H, s: 5 + Math.random() * 6, vy: 0.4 + Math.random() * 0.7,
+      vx: 0.2 + Math.random() * 0.4, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.03, sw: Math.random() * 6.28,
+      c: Math.random() < 0.7 ? "#ff9fbf" : "#ffd3e0" };
+  }
+  if (!reduce) for (var i = 0; i < 16; i++) petals.push(newPetal(false));
+  function burst(x, y, n) {
+    if (reduce) return;
+    for (var i = 0; i < n; i++) {
+      var ang = Math.random() * 6.28, sp = 3 + Math.random() * 7;
+      parts.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5,
+        r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, c: COLORS[(Math.random() * COLORS.length) | 0],
+        heart: Math.random() < 0.22, life: 110 + Math.random() * 60 });
+    }
+    start();
+  }
+  function bigBurst() {
+    burst(W * 0.5, H * 0.5, 130); burst(W * 0.12, H * 0.7, 60); burst(W * 0.88, H * 0.7, 60);
+  }
+  function burstAt(el, n) {
+    var r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, n);
+  }
+  function drawHeart(s) {
+    ctx.beginPath(); ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.5, 0, s * 1.5);
+    ctx.bezierCurveTo(s * 1.6, s * 0.5, s, -s * 0.5, 0, s * 0.35); ctx.fill();
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach(function (p, i) {
+      p.y += p.vy; p.sw += 0.02; p.x += p.vx + Math.sin(p.sw) * 0.6; p.a += p.va;
+      if (p.y > H + 20 || p.x > W + 20) petals[i] = newPetal(true);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = 0.75; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, 6.28); ctx.fill(); ctx.restore();
+    });
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.vy += 0.22; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life--;
+      if (p.life <= 0 || p.y > H + 30) { parts.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.min(1, p.life / 40); ctx.fillStyle = p.c;
+      if (p.heart) drawHeart(p.w * 0.45); else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (document.hidden || (!petals.length && !parts.length)) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
+  start();
+
+  /* ---------- Music box ---------- */
+  var musicBtn = $("music"), musicLbl = $("musicLbl");
+  var ac = null, sess = null, passTimer = null, on = false;
+  function nf(n) {
+    var m = /^([A-G])(\d)$/.exec(n);
+    return 440 * Math.pow(2, (12 * (+m[2] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] - 69) / 12);
+  }
+  function sp(s) { return s.split(" "); }
+  var ARP = ["C4 E4 G4 C5 G4 E4 G4 E4", "A3 C4 E4 A4 E4 C4 E4 C4", "F3 A3 C4 F4 C4 A3 C4 A3", "G3 B3 D4 G4 D4 B3 D4 B3",
+             "C4 E4 G4 C5 G4 E4 G4 E4", "E3 G3 B3 E4 B3 G3 B3 G3", "F3 A3 C4 F4 C4 A3 C4 A3", "G3 B3 D4 G4 D4 B3 D4 B3"].map(sp);
+  var MEL = ["E5 . G5 . A5 . G5 .", "E5 . C5 . D5 . E5 .", "A5 . G5 . F5 . E5 .", "D5 . E5 . D5 . B4 .",
+             "E5 . G5 . C6 . B5 .", "G5 . E5 . G5 . A5 .", "A5 . C6 . A5 . G5 .", "D5 . F5 . E5 . D5 ."].map(sp);
+  /* Traditional birthday tune (public domain): frequency Hz, length s */
+  var BDAY = [[261.63, .35], [261.63, .15], [293.66, .5], [261.63, .5], [349.23, .5], [329.63, .9],
+              [261.63, .35], [261.63, .15], [293.66, .5], [261.63, .5], [392, .5], [349.23, .9],
+              [261.63, .35], [261.63, .15], [523.25, .5], [440, .5], [349.23, .5], [329.63, .5], [293.66, .9],
+              [466.16, .35], [466.16, .15], [440, .5], [349.23, .5], [392, .5], [349.23, 1.1]];
+  var EIGHTH = 60 / 84 / 2;
+
+  function tone(f, t, g, d) {
+    var o = ac.createOscillator(), e = ac.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    e.gain.setValueAtTime(0.0001, t);
+    e.gain.exponentialRampToValueAtTime(g, t + 0.01);
+    e.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(e); e.connect(sess.master); e.connect(sess.send);
+    o.start(t); o.stop(t + d + 0.05);
+  }
+  function bell(f, t, g, d) { tone(f, t, g, d); tone(f * 2, t, g * 0.28, d * 0.35); }
+  function playPass() {
+    if (!on) return;
+    var t = ac.currentTime + 0.1, i, j;
+    for (i = 0; i < BDAY.length; i++) { bell(BDAY[i][0], t, 0.15, BDAY[i][1] * 1.6); t += BDAY[i][1] + 0.06; }
+    t += 1.2;
+    for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) {
+      bell(nf(ARP[i][j]), t, 0.07, 1.0);
+      if (MEL[i][j] !== ".") bell(nf(MEL[i][j]), t, 0.16, 1.4);
+      t += EIGHTH;
+    }
+    t += 1.5;
+    passTimer = setTimeout(playPass, (t - ac.currentTime) * 1000);
+  }
+  function musicOn() {
+    if (on) return;
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      var master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      var send = ac.createGain(); send.gain.value = 0.35;
+      var dl = ac.createDelay(1); dl.delayTime.value = 0.3;
+      var fb = ac.createGain(); fb.gain.value = 0.35;
+      send.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(master);
+      master.gain.linearRampToValueAtTime(0.55, ac.currentTime + 1);
+      sess = { master: master, send: send, dl: dl };
+      on = true; playPass();
+      musicBtn.classList.add("on"); musicBtn.setAttribute("aria-pressed", "true"); musicLbl.textContent = "Tắt nhạc";
+    } catch (e) { musicLbl.textContent = "Không phát được nhạc"; }
+  }
+  function musicOff() {
+    on = false; clearTimeout(passTimer);
+    if (ac && sess) {
+      var s = sess;
+      s.master.gain.cancelScheduledValues(ac.currentTime);
+      s.master.gain.setValueAtTime(s.master.gain.value, ac.currentTime);
+      s.master.gain.linearRampToValueAtTime(0, ac.currentTime + 0.4);
+      setTimeout(function () { try { s.master.disconnect(); s.dl.disconnect(); s.send.disconnect(); } catch (e) {} }, 600);
+    }
+    musicBtn.classList.remove("on"); musicBtn.setAttribute("aria-pressed", "false"); musicLbl.textContent = "Bật nhạc";
+  }
+  musicBtn.addEventListener("click", function () { on ? musicOff() : musicOn(); });
+
+  /* ---------- Letter typewriter ---------- */
+  var LETTER = "Hôm nay là một ngày thật đặc biệt, ngày cô gái sinh năm 2007 bước sang tuổi 19.\n\n" +
+    "Mình đã thấy những cố gắng của bạn, cả những cố gắng không ai biết đến. Những lúc bạn mệt mà vẫn bước tiếp, những lúc chưa chắc chắn nhưng vẫn dám thử. Mình tin rằng không nỗ lực nào của bạn bị uổng phí, và rồi tất cả sẽ quay lại với bạn theo cách ngọt ngào và ý nghĩa nhất.\n\n" +
+    "Mình cũng mong may mắn sẽ luôn đi cùng bạn như một người bạn thầm lặng, đến đúng lúc bạn cần và ở lại thật lâu. Đi đến đâu cũng gặp người tốt, làm gì cũng thuận lợi.\n\n" +
+    "Với cái tên Ngọc Ánh, bạn đã mang sẵn trong mình một viên ngọc và một ánh sáng. Hãy nhớ điều đó vào những ngày bạn thấy mình nhỏ bé.\n\n" +
+    "Chúc bạn một tuổi 19 thật rực rỡ 🎂🍀🌸✨";
+  var typed = $("typed"), ghost = $("ghost"), tw = null, twDone = false;
+  ghost.textContent = LETTER; typed.textContent = LETTER;
+  function typeLetter() {
+    clearInterval(tw);
+    if (reduce) { typed.textContent = LETTER; return; }
+    typed.textContent = ""; var i = 0;
+    tw = setInterval(function () {
+      if (i < LETTER.length) { i++; typed.textContent = LETTER.slice(0, i); } else { clearInterval(tw); }
+    }, 24);
+  }
+  $("retype").addEventListener("click", typeLetter);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !twDone) { twDone = true; typeLetter(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe($("thu").querySelector(".paper"));
+  }
+
+  /* ---------- Intro: open the gift ---------- */
+  var intro = $("intro"), giftSvg = $("giftSvg"), opened = false;
+  document.body.classList.add("locked");
+  function openGift() {
+    if (opened) return; opened = true;
+    giftSvg.classList.add("open");
+    $("introCap").textContent = "Một chiếc cỏ bốn lá đầu tiên đang bay đến với Ánh. May mắn đã bắt đầu rồi.";
+    $("openBtn").disabled = true;
+    musicOn();
+    burstAt(giftSvg, 120);
+    setTimeout(bigBurst, 500);
+    setTimeout(function () { intro.classList.add("hide"); }, 2000);
+    setTimeout(function () { intro.style.display = "none"; document.body.classList.remove("locked"); window.scrollTo(0, 0); }, 2900);
+  }
+  $("igift").addEventListener("click", openGift);
+  $("openBtn").addEventListener("click", openGift);
+  try { $("openBtn").focus({ preventScroll: true }); } catch (e) {}
+
+  /* ---------- Candles ---------- */
+  var cake = $("cake"), blow = $("blow"), note = $("note"), lit = true;
+  blow.addEventListener("click", function () {
+    if (lit) {
+      lit = false; cake.classList.add("out");
+      blow.textContent = "Thắp nến lại";
+      note.textContent = "Điều ước của Ánh đã được gửi đi rồi. Mong may mắn sẽ đến thật sớm và mọi cố gắng đều nở hoa.";
+      burstAt(cake, 150);
+    } else {
+      lit = true; cake.classList.remove("out");
+      blow.textContent = "Nhắm mắt ước và thổi nến 19"; note.textContent = "";
+    }
+  });
+
+  /* ---------- Talking chibis ---------- */
+  var LINES = {
+    girl: ["Chúc Ngọc Ánh tuổi 19 luôn xinh đẹp và rạng rỡ như hoa nhé!", "Cậu đã cố gắng nhiều lắm rồi, tớ thấy hết đó.", "Hôm nay cậu là nhân vật chính, cứ vui hết mình nha!", "Tặng cậu một trái tim thật to!"],
+    bunny: ["Cỏ 4 lá mang thật nhiều may mắn đến cho Ngọc Ánh nè!", "Điều tốt đẹp đang trên đường đến với cậu đó.", "Cứ tin đi, cố gắng của cậu sẽ có quả ngọt.", "Thỏ ước cho cậu mọi điều như ý!"]
+  };
+  var lineIdx = { girl: 0, bunny: 0 };
+  document.querySelectorAll(".char").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var who = b.getAttribute("data-who"), bub = b.querySelector(".bubble");
+      lineIdx[who] = (lineIdx[who] + 1) % LINES[who].length;
+      bub.textContent = LINES[who][lineIdx[who]];
+      b.classList.add("active"); burstAt(b, 28);
+      clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("active"); }, 3200);
+    });
+  });
+
+  /* ---------- Flip cards ---------- */
+  document.querySelectorAll(".flip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var f = c.classList.toggle("flipped"); c.setAttribute("aria-pressed", f ? "true" : "false");
+    });
+  });
+
+  /* ---------- Garden of effort ---------- */
+  var PLOTS = [
+    ["Những đêm thức khuya", "sẽ đổi lấy một kết quả khiến bạn tự hào.", "#ff8fb3"],
+    ["Những lần ngã rồi đứng dậy", "sẽ thành sức mạnh không ai lấy đi được.", "#c9b6f5"],
+    ["Những việc âm thầm làm tốt", "sẽ được ai đó nhìn thấy và trân trọng.", "#ffd36b"],
+    ["Những lần dám thử dù sợ", "sẽ mở ra cánh cửa bạn chưa từng nghĩ tới.", "#ffb3cb"],
+    ["Những lúc tự động viên mình", "sẽ thành sự tự tin và bình yên trong bạn.", "#d6c6fa"]
+  ];
+  var plotsEl = $("plots"), bloomed = 0;
+  PLOTS.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "plot"; b.setAttribute("data-stage", "0");
+    b.setAttribute("aria-label", p[0] + ", chạm để tưới nước");
+    b.innerHTML =
+      '<svg viewBox="0 0 120 170" aria-hidden="true">' +
+      '<g><circle class="drop" cx="48" cy="20" r="4"/><circle class="drop" cx="60" cy="10" r="4"/><circle class="drop" cx="72" cy="20" r="4"/></g>' +
+      '<g class="g3"><use href="#flower" x="36" y="22" width="48" height="48" style="--petal:' + p[2] + '"/></g>' +
+      '<g class="g2"><path class="stem" d="M60 114 L60 62"/><ellipse class="lf" cx="48" cy="92" rx="11" ry="5" transform="rotate(-30 48 92)"/><ellipse class="lf" cx="72" cy="80" rx="11" ry="5" transform="rotate(30 72 80)"/></g>' +
+      '<g class="g1"><path class="stem" d="M60 114 L60 96"/><ellipse class="lf" cx="52" cy="96" rx="7" ry="3.5" transform="rotate(-30 52 96)"/><ellipse class="lf" cx="68" cy="96" rx="7" ry="3.5" transform="rotate(30 68 96)"/></g>' +
+      '<ellipse class="seed" cx="60" cy="112" rx="5" ry="3.5"/>' +
+      '<ellipse class="soil" cx="60" cy="116" rx="32" ry="6"/>' +
+      '<path class="pot" d="M30 118 L38 162 Q60 170 82 162 L90 118 Z"/><rect class="pot" x="26" y="112" width="68" height="12" rx="6" style="filter:brightness(0.92)"/>' +
+      '</svg>' +
+      '<span class="t">' + p[0] + '</span>' +
+      '<span class="h">Chạm để tưới nước (0/3)</span>' +
+      '<span class="rw">Rồi sẽ có ngày, ' + p[0].toLowerCase() + ' ' + p[1] + '</span>';
+    b.addEventListener("click", function () {
+      var s = +b.getAttribute("data-stage");
+      if (s >= 3) return;
+      s++; b.setAttribute("data-stage", String(s));
+      b.classList.add("wet"); setTimeout(function () { b.classList.remove("wet"); }, 900);
+      b.querySelector(".h").textContent = "Chạm để tưới nước (" + s + "/3)";
+      if (s === 3) {
+        bloomed++; $("bloomCount").textContent = bloomed;
+        burstAt(b, 40);
+        if (bloomed === PLOTS.length) { $("gardenFinal").classList.add("on"); setTimeout(bigBurst, 300); }
+      }
+    });
+    plotsEl.appendChild(b);
+  });
+
+  /* ---------- 19 lucky stars ---------- */
+  var STARS = [
+    "Chúc bạn luôn gặp may đúng vào lúc quan trọng nhất.",
+    "Mong mọi cố gắng thầm lặng của bạn đều có ngày được gọi tên.",
+    "Chúc bạn đi đến đâu cũng gặp người tốt.",
+    "Mong những ngày mệt, bạn vẫn tìm được một lý do để mỉm cười.",
+    "Chúc bạn đủ dũng cảm để thử điều mình chưa chắc chắn.",
+    "Mong sự chăm chỉ của bạn luôn được đền đáp nhiều hơn bạn kỳ vọng.",
+    "Chúc bạn có những người bạn ở lại, kể cả khi đường đời rẽ nhiều hướng.",
+    "Mong bạn luôn nhớ rằng đi chậm vẫn là đang đi.",
+    "Chúc bạn gặp cơ hội tốt ngay cả khi chưa kịp chuẩn bị xong.",
+    "Mong bạn dịu dàng với chính mình như cách bạn dịu dàng với người khác.",
+    "Chúc những cánh cửa tưởng đã đóng sẽ mở ra vào lúc bạn không ngờ nhất.",
+    "Mong bạn học được điều mới mỗi ngày mà không thấy áp lực.",
+    "Chúc bạn luôn có một nơi để trở về và một người để kể chuyện.",
+    "Mong bạn không phải chọn giữa ước mơ và bình yên, mà có được cả hai.",
+    "Chúc mọi quyết định của bạn trong năm nay đều là quyết định đúng.",
+    "Mong những lần thất vọng chỉ là đường vòng dẫn đến điều tốt hơn.",
+    "Chúc sức khỏe luôn đứng về phía bạn để bạn đi được thật xa.",
+    "Mong nụ cười của bạn luôn thật lòng và không bao giờ phải gượng.",
+    "Chúc tuổi 19 là năm bạn nhận ra mình giỏi hơn mình nghĩ."
+  ];
+  var SPECIAL = "Ngôi sao thứ 20 dành cho năm sau. Hãy nhớ mở lại trang này khi bạn bước sang tuổi 20, và tin rằng mọi điều chúc ở đây đều đang trên đường đến với bạn.";
+  var starsEl = $("stars"), starCount = 0, starBtns = [];
+  var STAR_PATH = "24,3 29.9,17.3 45.3,18.5 33.6,28.6 37.2,43.7 24,35.6 10.8,43.7 14.4,28.6 2.7,18.5 18.1,17.3";
+  function makeStar(n, special) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "star" + (special ? " special" : "");
+    b.setAttribute("aria-label", special ? "Ngôi sao thứ 20" : "Ngôi sao thứ " + n);
+    b.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon class="sh" points="' + STAR_PATH + '"/><text class="nm" x="24" y="30">' + n + '</text></svg>';
+    return b;
+  }
+  STARS.forEach(function (w, i) {
+    var b = makeStar(i + 1, false);
+    b.addEventListener("click", function () {
+      starBtns.forEach(function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      $("starNo").textContent = "Ngôi sao thứ " + (i + 1);
+      $("starWish").textContent = w;
+      if (!b.classList.contains("opened")) {
+        b.classList.add("opened"); starCount++; $("starCount").textContent = starCount;
+        burstAt(b, 22);
+        if (starCount === STARS.length) {
+          sp20.hidden = false; setTimeout(bigBurst, 200);
+          $("starNo").textContent = "Một điều bất ngờ";
+          $("starWish").textContent = "Bạn đã mở đủ 19 ngôi sao. Một ngôi sao nữa vừa xuất hiện ở cuối hàng, hãy chạm vào nó nhé.";
+        }
+      }
+    });
+    starBtns.push(b); starsEl.appendChild(b);
+  });
+  var sp20 = makeStar(20, true); sp20.hidden = true;
+  sp20.addEventListener("click", function () {
+    starBtns.forEach(function (x) { x.classList.remove("sel"); });
+    $("starNo").textContent = "Ngôi sao thứ 20"; $("starWish").textContent = SPECIAL; bigBurst();
+  });
+  starsEl.appendChild(sp20);
+
+  /* ---------- Open-when letters ---------- */
+  var ENVS = [
+    ["Mở khi bạn thấy mệt", "Nghỉ một chút cũng được", "Nghỉ một chút cũng được. Bạn đã chạy rất lâu rồi, và không ai cần bạn mạnh mẽ mọi lúc. Hãy uống một ly nước, hít một hơi thật sâu và nhớ rằng ngày mai là một trang mới chứ không phải một bài kiểm tra."],
+    ["Mở khi bạn thấy mình chưa đủ tốt", "Một lá thư để so với chính mình", "Bạn đang so mình hôm nay với người khác ở cuối chặng đường. Hãy so với chính bạn của một năm trước thôi, bạn sẽ thấy mình đã đi xa đến mức nào. Bạn đủ tốt, và đang tốt lên mỗi ngày."],
+    ["Mở khi bạn cần một chút may mắn", "Mang theo chiếc cỏ bốn lá này", "Hít vào, mỉm cười, và nhớ rằng bạn đã chăm chỉ đến mức may mắn khó mà không để ý tới. Mình gửi bạn chiếc cỏ bốn lá này, hãy mang nó theo vào bất cứ việc quan trọng nào."],
+    ["Mở khi bạn lo về tương lai", "Chỉ cần biết bước tiếp theo", "Bạn không cần biết hết con đường, chỉ cần biết bước tiếp theo. Những điều bạn cố gắng hôm nay đang âm thầm xếp thành con đường cho bạn. Cứ đi, rồi cảnh đẹp sẽ tự hiện ra."]
+  ];
+  var envsEl = $("envs");
+  ENVS.forEach(function (e, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "env"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML =
+      '<span class="env-top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="34" height="23" rx="4" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2"/>' +
+      '<path class="flap" d="M4 11 L20 23 L36 11" fill="none" stroke="var(--rose)" stroke-width="2" stroke-linejoin="round"/></svg>' +
+      '<span><b>' + e[0] + '</b><small>' + e[1] + '</small></span></span>' +
+      '<span class="env-body"><span style="overflow:hidden;display:block"><p>' + e[2] + '</p></span></span>';
+    b.addEventListener("click", function () {
+      var ex = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", ex ? "false" : "true");
+      if (!ex) burstAt(b, 18);
+    });
+    envsEl.appendChild(b);
+  });
+})();
+</script>
+
+</body>
+</html>
